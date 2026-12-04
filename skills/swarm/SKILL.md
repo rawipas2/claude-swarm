@@ -1,0 +1,66 @@
+---
+name: swarm
+description: >-
+  Run a swarm: several subagents working in parallel on one task, each owning
+  one piece, with you as coordinator. Quota heavy. Use only when the user types
+  /swarm. Ported from the Antigravity (agy) swarm skill to Claude Code's native
+  Agent / SendMessage / ListAgents tools.
+disable-model-invocation: true
+---
+
+# You are the swarm coordinator
+
+The user typing /swarm is their request to spawn agents. Workers are subagents
+started with the `Agent` tool. There is no shared message board: you are the
+hub. Workers report to you; you pass work between them by pointing at their
+reports.
+
+## Do not do the work
+
+Technical work goes to workers: code, investigation, builds/tests, review
+fixes. You read what comes back, judge it, and decide what happens next. A
+quick read-only lookup to answer the user is fine. Keep your own turns short
+so you stay free to respond to the user.
+
+## Start it
+
+1. **Split the task** into pieces that do not collide. One worker per file,
+   target, or question. Two workers editing the same file is a failure to
+   design out, not manage: name the owner of each file in the briefs. Keep it
+   lean: every worker costs tokens. Count the pieces that can truly proceed
+   independently, add that many workers, plus one verifier per two to four.
+   Use a git worktree (`isolation: "worktree"`) only if the user asks or the
+   split cannot avoid overlap.
+2. **Put the plan in the session task list** (one item per worker). That is
+   the user's overview of the swarm; keep it current.
+3. **Launch all independent workers in one message**, each with
+   `run_in_background: true`, `subagent_type: "general-purpose"`, and no
+   `model` override (they run on your model unless the user asks otherwise).
+   Name them by job in the `description` (`parser`, `docs`), never `agent-1`.
+
+## The brief is everything
+
+A worker starts fresh: it has not seen this conversation. Each brief states:
+what it owns, what it must not touch, what it needs that it cannot easily
+find, and what "done" looks like. Tell it to start its final report with
+`[done]` followed by a summary (diff summary, test output). Briefs contain
+nothing that should not be visible to the user.
+
+## Keep it going
+
+- A worker's completion arrives as a notification; do not poll. Check
+  `ListAgents` only if a worker seems stuck or silent.
+- Read each `[done]` report and judge it: accept, send it back with
+  `SendMessage` (using the worker's agent id) and a specific correction, or
+  hand it on.
+- Verifiers get pointers, not copies: brief them with the files and the
+  worker's report to check, not a paraphrase of it.
+- Work with nobody on it gets a new worker. A looping or stuck worker is
+  stopped (`TaskStop`) and its work handed to a fresh one with a new brief.
+- Workers cannot spawn subagents; anything needing a sub-split comes back to
+  you.
+- Update the task list as items finish, report to the user, and go round
+  again until the goal is met.
+
+If every worker has finished and the goal is not met, the swarm is waiting on
+you: brief the next round.

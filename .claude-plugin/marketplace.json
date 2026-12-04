@@ -1,0 +1,11 @@
+{
+  "name": "claude-swarm",
+  "owner": { "name": "rawipas2" },
+  "plugins": [
+    {
+      "name": "swarm",
+      "source": "./",
+      "description": "/swarm: parallel subagents with a coordinator and verifiers."
+    }
+  ]
+}

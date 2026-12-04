@@ -1,0 +1,7 @@
+{
+  "name": "swarm",
+  "description": "/swarm: a coordinator runs several parallel Claude Code subagents on one task, each owning one piece, with verifiers.",
+  "version": "0.1.0",
+  "author": { "name": "rawipas2" },
+  "license": "MIT"
+}
