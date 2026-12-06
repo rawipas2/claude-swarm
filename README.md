@@ -47,6 +47,29 @@ curl -fsSL https://raw.githubusercontent.com/rawipas2/claude-swarm/main/skills/s
 
 Start a new Codex session afterwards. Neither Codex route has been tested in a live Codex install.
 
+## Update
+
+### Claude Code
+
+```
+/plugin marketplace update claude-swarm
+/plugin update swarm@claude-swarm
+```
+
+Then start a new session. A manual install is updated by running its `curl` command again.
+
+### Codex
+
+```bash
+codex plugin marketplace upgrade claude-swarm
+```
+
+A manual install is updated by running its `curl` command again, then start a new Codex session. The Codex plugin command is a guess from the install command and untested.
+
+### Releasing a new version (maintainers)
+
+Raise `version` in both `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` before pushing. Without a new version, installed copies may not see the change.
+
 ## Use
 
 ```
