@@ -86,6 +86,39 @@ Only you can start it (`disable-model-invocation: true`); Claude never launches 
 - One verifier per two to four workers. Each brief contains everything the worker needs, since it starts with no context.
 - Workers cannot spawn subagents, and there is no shared board: all hand-offs go through the coordinator.
 
+## Saving tokens
+
+Every worker pays about 60k tokens of overhead (system prompt, tool definitions, context) before it does any work, measured on a trivial one-file task. So the skill tells the coordinator to:
+
+- launch a single worker when fewer than three pieces are independent, and say why;
+- add verifiers only when workers change code or there are three or more of them;
+- give straightforward pieces a cheaper `model` (such as `haiku`);
+- keep each `[done]` report to about ten lines, with long output in a file.
+
+A read-only built-in agent type (`Explore`) started with about 15% less context (51k against 60k), under the 20% bar for shipping a lean agent type of our own, so `general-purpose` stays.
+
+### v0.2.0 vs v0.2.1
+
+Same task both times: write a short README for two imaginary projects. Tokens are the totals the harness reported per agent (context read plus output), one run each.
+
+```mermaid
+xychart-beta
+    title "Tokens for the same two-README task (k)"
+    x-axis ["v0.2.0 (2 workers + verifier)", "v0.2.1 (1 worker)"]
+    y-axis "tokens (thousands)" 0 --> 250
+    bar [223.5, 75.0]
+```
+
+| | v0.2.0 | v0.2.1 |
+|---|---|---|
+| Agents for 2 pieces | 2 workers + 1 verifier | 1 worker, no verifier |
+| Tokens | 223.5k (74.2k + 74.3k + 75.0k) | 75.0k |
+| Verifier added | always, one per 2-4 workers | only for code changes or 3+ workers |
+| Worker model | always the coordinator's | cheaper (e.g. `haiku`) for simple pieces |
+| `[done]` report | any length | about 10 lines, long output in a file |
+
+About 66% fewer tokens here. It is one small task: bigger tasks with real parallel pieces will not shrink this much, and the `haiku` saving is in price, not in token count, so it is not in the chart.
+
 ## Dashboard (Claude desktop)
 
 A pane opens beside the chat when the first subagent starts. It shows the agent count, total tokens, and one row per worker or verifier: role, model, status and a token bar scaled to the heaviest agent. Tokens are input + output + cache writes (cache reads excluded). It lists every subagent of the session, tells verifiers by a `verify:` description prefix, and keeps the last swarm on screen until a new one starts. Codex has no dashboard.

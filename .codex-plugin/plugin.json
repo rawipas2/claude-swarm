@@ -1,6 +1,6 @@
 {
   "name": "swarm",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "/swarm: a coordinator runs parallel subagents on one task, each owning one piece, with verifiers.",
   "author": { "name": "rawipas2" },
   "license": "MIT",

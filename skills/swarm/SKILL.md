@@ -36,15 +36,20 @@ so you stay free to respond to the user.
 1. **Split the task** into pieces that do not collide. One worker per file,
    target, or question. Two workers editing the same file is a failure to
    design out, not manage: name the owner of each file in the briefs. Keep it
-   lean: every worker costs tokens. Count the pieces that can truly proceed
-   independently, add that many workers, plus one verifier per two to four.
+   lean: every worker pays about 60k tokens of overhead before it does any
+   work, however small its piece. Count the pieces that can truly proceed
+   independently. Fewer than three: launch one worker for the lot, no
+   verifier, and tell the user in one line why. Add a verifier only when
+   workers change code or there are three or more of them (one per two to
+   four); skip it for docs and read-only work.
    Use a git worktree (`isolation: "worktree"`) only if the user asks or the
    split cannot avoid overlap.
 2. **Put the plan in the session task list** (one item per worker). That is
    the user's overview of the swarm; keep it current.
 3. **Launch all independent workers in one message**, each with
-   `run_in_background: true`, `subagent_type: "general-purpose"`, and no
-   `model` override (they run on your model unless the user asks otherwise).
+   `run_in_background: true` and `subagent_type: "general-purpose"`. Set
+   `model` to a cheaper one (such as `haiku`) for a straightforward piece and
+   leave it off for one that needs real thinking; the user's choice wins.
    Name them by job in the `description` (`parser`, `docs`), never `agent-1`.
    Start a verifier's description with `verify:` (`verify: parser`); the
    Claude desktop dashboard tells verifiers from workers by that prefix.
@@ -55,7 +60,8 @@ so you stay free to respond to the user.
 A worker starts fresh: it has not seen this conversation. Each brief states:
 what it owns, what it must not touch, what it needs that it cannot easily
 find, and what "done" looks like. Tell it to start its final report with
-`[done]` followed by a summary (diff summary, test output). Briefs contain
+`[done]` followed by a summary of at most about ten lines; anything longer
+goes in a file in its own folder and the report names it. Briefs contain
 nothing that should not be visible to the user.
 
 ## Keep it going

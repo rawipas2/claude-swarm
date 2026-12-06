@@ -19,6 +19,10 @@ A worker whose only job is to check other workers' output; there is one per two 
 A live panel beside the chat in Claude desktop that shows the swarm's agent count, total tokens, and one row per worker or verifier (role, model, status, token bar). It only reads; it never steers the swarm. Codex has none.
 _Avoid_: board, monitor
 
+**Overhead**:
+The tokens a worker spends before it does any work: its system prompt, tool definitions and context. It is paid once per worker, however small the piece, so fewer and lighter workers are the main way to spend less.
+_Avoid_: startup cost
+
 **Brief**:
 Everything a worker is given: what it owns, what it must not touch, what it needs to know, and what "done" looks like. A worker has no other context.
 _Avoid_: prompt, instructions
