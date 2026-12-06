@@ -15,6 +15,10 @@ _Avoid_: agent-1, sub-bot
 **Verifier**:
 A worker whose only job is to check other workers' output; there is one per two to four workers.
 
+**Dashboard**:
+A live panel beside the chat in Claude desktop that shows the swarm's agent count, total tokens, and one row per worker or verifier (role, model, status, token bar). It only reads; it never steers the swarm. Codex has none.
+_Avoid_: board, monitor
+
 **Brief**:
 Everything a worker is given: what it owns, what it must not touch, what it needs to know, and what "done" looks like. A worker has no other context.
 _Avoid_: prompt, instructions

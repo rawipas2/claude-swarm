@@ -1,0 +1,14 @@
+{
+  "name": "swarm",
+  "version": "0.2.0",
+  "description": "/swarm: a coordinator runs parallel subagents on one task, each owning one piece, with verifiers.",
+  "author": { "name": "rawipas2" },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Swarm",
+    "shortDescription": "Parallel subagents with a coordinator",
+    "category": "Productivity",
+    "defaultPrompt": ["/swarm refactor the parser, add tests, and update the docs"]
+  }
+}

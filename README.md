@@ -21,7 +21,7 @@ curl -fsSL https://raw.githubusercontent.com/rawipas2/claude-swarm/main/skills/s
   -o ~/.claude/skills/swarm/SKILL.md
 ```
 
-Start a new session afterwards. A plugin install is invoked as `/swarm:swarm`; a manual install as `/swarm`.
+Start a new session afterwards. Manual install gives the skill only; the dashboard comes with the plugin. A plugin install is invoked as `/swarm:swarm`; a manual install as `/swarm`.
 
 ## Use
 
@@ -38,6 +38,14 @@ Only you can start it (`disable-model-invocation: true`); Claude never launches 
 - Independent workers launch together in the background; completions arrive as notifications.
 - One verifier per two to four workers. Each brief contains everything the worker needs, since it starts with no context.
 - Workers cannot spawn subagents, and there is no shared board: all hand-offs go through the coordinator.
+
+## Dashboard (Claude desktop)
+
+A pane opens beside the chat when the first subagent starts. It shows the agent count, total tokens, and one row per worker or verifier: role, model, status and a token bar scaled to the heaviest agent. Tokens are input + output + cache writes (cache reads excluded). It lists every subagent of the session, tells verifiers by a `verify:` description prefix, and keeps the last swarm on screen until a new one starts. Codex has no dashboard.
+
+## Codex
+
+The same `skills/swarm/SKILL.md` runs in Codex (`.codex-plugin/plugin.json`); it names Codex's `spawn_agent`, `send_input`, `wait_agent` and `close_agent`. Untested in a live Codex session.
 
 ## Differences from the agy swarm
 

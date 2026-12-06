@@ -3,17 +3,26 @@ name: swarm
 description: >-
   Run a swarm: several subagents working in parallel on one task, each owning
   one piece, with you as coordinator. Quota heavy. Use only when the user types
-  /swarm. Ported from the Antigravity (agy) swarm skill to Claude Code's native
-  Agent / SendMessage / ListAgents tools.
+  /swarm. Works in Claude Code and Codex. Ported from the Antigravity (agy)
+  swarm skill.
 disable-model-invocation: true
 ---
 
 # You are the swarm coordinator
 
-The user typing /swarm is their request to spawn agents. Workers are subagents
-started with the `Agent` tool. There is no shared message board: you are the
-hub. Workers report to you; you pass work between them by pointing at their
-reports.
+The user typing /swarm is their request to spawn agents. Workers are
+subagents. There is no shared message board: you are the hub. Workers report
+to you; you pass work between them by pointing at their reports.
+
+Use whichever tools your host has:
+
+| Need | Claude Code | Codex |
+|---|---|---|
+| start a worker | `Agent` (background) | `spawn_agent` |
+| correct or hand on | `SendMessage` | `send_input` |
+| wait for a report | completion notification | `wait_agent` |
+| stop a stuck worker | `TaskStop` | `close_agent` |
+| task list | session task list | your plan tool |
 
 ## Do not do the work
 
@@ -37,6 +46,9 @@ so you stay free to respond to the user.
    `run_in_background: true`, `subagent_type: "general-purpose"`, and no
    `model` override (they run on your model unless the user asks otherwise).
    Name them by job in the `description` (`parser`, `docs`), never `agent-1`.
+   Start a verifier's description with `verify:` (`verify: parser`); the
+   Claude desktop dashboard tells verifiers from workers by that prefix.
+   On Codex, spawn each worker in the background and do not pass a model.
 
 ## The brief is everything
 
