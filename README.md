@@ -6,14 +6,16 @@ Inspired by the swarm skill in Google's Antigravity CLI (`agy`), rewritten for C
 
 ## Install
 
-**As a plugin**
+### Claude Code
+
+**As a plugin** (skill and dashboard)
 
 ```
 /plugin marketplace add rawipas2/claude-swarm
 /plugin install swarm@claude-swarm
 ```
 
-**Or by hand**
+**Or by hand** (skill only)
 
 ```bash
 mkdir -p ~/.claude/skills/swarm
@@ -21,7 +23,29 @@ curl -fsSL https://raw.githubusercontent.com/rawipas2/claude-swarm/main/skills/s
   -o ~/.claude/skills/swarm/SKILL.md
 ```
 
-Start a new session afterwards. Manual install gives the skill only; the dashboard comes with the plugin. A plugin install is invoked as `/swarm:swarm`; a manual install as `/swarm`.
+Start a new session afterwards. A plugin install is invoked as `/swarm:swarm`; a manual install as `/swarm`.
+
+### Codex
+
+Skill only; the dashboard is Claude desktop only.
+
+**As a plugin**
+
+```bash
+codex plugin marketplace add rawipas2/claude-swarm
+```
+
+Then install `swarm` from the plugin list in Codex.
+
+**Or by hand**
+
+```bash
+mkdir -p ~/.agents/skills/swarm
+curl -fsSL https://raw.githubusercontent.com/rawipas2/claude-swarm/main/skills/swarm/SKILL.md \
+  -o ~/.agents/skills/swarm/SKILL.md
+```
+
+Start a new Codex session afterwards. Neither Codex route has been tested in a live Codex install.
 
 ## Use
 
@@ -43,7 +67,7 @@ Only you can start it (`disable-model-invocation: true`); Claude never launches 
 
 A pane opens beside the chat when the first subagent starts. It shows the agent count, total tokens, and one row per worker or verifier: role, model, status and a token bar scaled to the heaviest agent. Tokens are input + output + cache writes (cache reads excluded). It lists every subagent of the session, tells verifiers by a `verify:` description prefix, and keeps the last swarm on screen until a new one starts. Codex has no dashboard.
 
-## Codex
+## Codex notes
 
 The same `skills/swarm/SKILL.md` runs in Codex (`.codex-plugin/plugin.json`); it names Codex's `spawn_agent`, `send_input`, `wait_agent` and `close_agent`. Untested in a live Codex session.
 
